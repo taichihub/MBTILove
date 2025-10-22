@@ -30,6 +30,7 @@ MBTILoveは、MBTIタイプ（16性格診断）とLove Type（愛のスタイル
 - **データ管理**: JSON（フェーズ1）
 - **デプロイ**: Vercel
 - **アナリティクス**: Google Analytics 4 (GA4)
+- **広告**: Google AdSense
 
 ## セットアップ
 
@@ -63,7 +64,8 @@ npm run preview
 MBTILove/
 ├── src/
 │   ├── components/
-│   │   └── Header.tsx            # ヘッダー + ハンバーガーメニュー
+│   │   ├── Header.tsx            # ヘッダー + ハンバーガーメニュー
+│   │   └── AdSenseAd.tsx         # Google AdSense広告コンポーネント
 │   ├── pages/
 │   │   ├── Landing.tsx           # ランディングページ
 │   │   ├── Diagnosis.tsx         # 診断画面
@@ -156,6 +158,49 @@ Love Typeは、恋愛における性格や行動パターンを16タイプに分
 ### データの確認
 
 [Google Analytics Dashboard](https://analytics.google.com/) でリアルタイムデータや詳細なレポートを確認できます。
+
+## Google AdSense 統合
+
+このプロジェクトはGoogle AdSenseを使用して広告収益化されています。
+
+### 広告配置
+
+スマートフォン向けUIに最適化された広告配置:
+
+1. **ランディングページ** (`/`):
+   - 診断リンクセクションの下部
+
+2. **診断ページ** (`/diagnosis`):
+   - 診断結果表示後の下部
+   - 結果が表示されている場合のみ表示
+
+3. **ランキングページ**:
+   - MBTIランキング (`/mbti-ranking`) の下部
+   - Love Typeランキング (`/lovetype-ranking`) の下部
+   - 組み合わせランキング (`/combination-ranking`) の下部
+
+### 実装詳細
+
+- **AdSenseタグ**: `index.html` に配置（パブリッシャーID: ca-pub-2573774876803981）
+- **広告コンポーネント**: `src/components/AdSenseAd.tsx`
+  - レスポンシブ広告（自動サイズ調整）
+  - React useEffectで広告の初期化を管理
+  - エラーハンドリング実装済み
+
+### 使用中の広告ユニット
+
+- **Square広告ユニット** (広告スロットID: `2078696595`)
+  - レスポンシブ自動サイズ調整
+  - すべてのページで使用
+  - デフォルトで`AdSenseAd`コンポーネントに設定済み
+
+### 広告枠の管理
+
+異なる広告ユニットを使用する場合は、`AdSenseAd`コンポーネントの`adSlot` propsで指定できます:
+
+```tsx
+<AdSenseAd adSlot="YOUR_AD_SLOT_ID" />
+```
 
 ## デプロイ
 

@@ -15,6 +15,7 @@ import PsychologyIcon from '@mui/icons-material/Psychology'
 import WorkIcon from '@mui/icons-material/Work'
 import TrendingUpIcon from '@mui/icons-material/TrendingUp'
 import { event } from '../utils/analytics'
+import AdSenseAd from '../components/AdSenseAd'
 
 function Landing() {
   const navigate = useNavigate()
@@ -224,6 +225,9 @@ function Landing() {
           </Stack>
         </CardContent>
       </Card>
+
+      {/* 広告 */}
+      <AdSenseAd />
 
       {/* フッター */}
       <Box mt={4} textAlign="center">

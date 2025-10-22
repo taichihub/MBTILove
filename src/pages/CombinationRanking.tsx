@@ -3,6 +3,7 @@ import EmojiEventsIcon from '@mui/icons-material/EmojiEvents'
 import rankingData from '../data/rankingData.json'
 import mbtiData from '../data/mbti.json'
 import loveTypeData from '../data/loveType.json'
+import AdSenseAd from '../components/AdSenseAd'
 
 function CombinationRanking() {
   const getMBTIName = (code: string) => {
@@ -107,6 +108,9 @@ function CombinationRanking() {
           ※ 上位50位まで表示（全256通り）
         </Typography>
       </Box>
+
+      {/* 広告 */}
+      <AdSenseAd />
     </Container>
   )
 }

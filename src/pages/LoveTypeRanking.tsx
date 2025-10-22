@@ -1,6 +1,7 @@
 import { Container, Typography, Card, CardContent, Stack, Box, Chip } from '@mui/material'
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents'
 import rankingData from '../data/rankingData.json'
+import AdSenseAd from '../components/AdSenseAd'
 
 function LoveTypeRanking() {
   const getRankColor = (rank: number) => {
@@ -90,6 +91,9 @@ function LoveTypeRanking() {
           </Card>
         ))}
       </Stack>
+
+      {/* 広告 */}
+      <AdSenseAd />
     </Container>
   )
 }

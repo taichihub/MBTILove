@@ -23,6 +23,7 @@ import mbtiDataJson from '../data/mbti.json'
 import loveTypeDataJson from '../data/loveType.json'
 import mbtiLoveTypeDataJson from '../data/mbtiLoveType.json'
 import { event } from '../utils/analytics'
+import AdSenseAd from '../components/AdSenseAd'
 
 function Diagnosis() {
   const [mbtiType, setMbtiType] = useState<MBTIType | ''>('')
@@ -296,6 +297,9 @@ function Diagnosis() {
           </Box>
         </Fade>
       )}
+
+      {/* 広告 */}
+      {mbtiType && loveType && <AdSenseAd />}
     </Container>
   )
 }
