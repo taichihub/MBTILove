@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import {
   Container,
   Box,
@@ -22,6 +22,7 @@ import type { MBTIType, LoveType, MBTITypeInfo, LoveTypeInfo, MBTILoveCombinatio
 import mbtiDataJson from '../data/mbti.json'
 import loveTypeDataJson from '../data/loveType.json'
 import mbtiLoveTypeDataJson from '../data/mbtiLoveType.json'
+import { event } from '../utils/analytics'
 
 function Diagnosis() {
   const [mbtiType, setMbtiType] = useState<MBTIType | ''>('')
@@ -51,6 +52,18 @@ function Diagnosis() {
     const love = loveTypeData.find(l => l.code === loveType)
     return love ? love.name : ''
   }, [loveType, loveTypeData])
+
+  // 診断実行時にGoogle Analyticsにイベントを送信
+  useEffect(() => {
+    if (mbtiType && loveType) {
+      event(
+        'diagnosis_completed',
+        'Diagnosis',
+        `${mbtiType} × ${loveType}`,
+        selectedCombination ? 1 : 0 // データが存在するかどうかを値として送信
+      )
+    }
+  }, [mbtiType, loveType, selectedCombination])
 
   return (
     <Container maxWidth="sm" sx={{ py: 3, px: 2 }}>

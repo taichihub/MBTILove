@@ -29,6 +29,7 @@ MBTILoveは、MBTIタイプ（16性格診断）とLove Type（愛のスタイル
 - **ビルドツール**: Vite
 - **データ管理**: JSON（フェーズ1）
 - **デプロイ**: Vercel
+- **アナリティクス**: Google Analytics 4 (GA4)
 
 ## セットアップ
 
@@ -74,6 +75,8 @@ MBTILove/
 │   │   ├── loveType.json         # Love Type 16タイプデータ
 │   │   ├── mbtiLoveType.json     # 組み合わせデータ
 │   │   └── rankingData.json      # ランキングデータ
+│   ├── utils/
+│   │   └── analytics.ts          # Google Analyticsヘルパー関数
 │   ├── types/
 │   │   └── index.ts              # 型定義
 │   ├── App.tsx                   # メインアプリケーション + ルーティング
@@ -83,7 +86,7 @@ MBTILove/
 │   └── vite-env.d.ts             # Vite環境変数の型定義
 ├── public/
 │   └── vite.svg                  # ファビコン
-├── index.html                    # HTMLテンプレート
+├── index.html                    # HTMLテンプレート + Googleタグ
 ├── vite.config.ts                # Vite設定
 ├── tsconfig.json                 # TypeScript設定
 ├── tsconfig.node.json            # Node用TypeScript設定
@@ -116,6 +119,43 @@ Love Typeは、恋愛における性格や行動パターンを16タイプに分
 - **FAPE - 最後の恋人**: 圧倒的な包容力と受容力の持ち主
 
 参考: [LoveType診断16性格](https://agent.migi-nanameue.co.jp/column/lovetype16-zenbu/)
+
+## Google Analytics 統合
+
+このプロジェクトはGoogle Analytics 4 (GA4)で以下のデータを追跡しています:
+
+### 追跡イベント
+
+1. **ページビュー**: すべてのルート遷移を自動追跡
+   - ホーム (`/`)
+   - 診断画面 (`/diagnosis`)
+   - MBTIランキング (`/mbti-ranking`)
+   - Love Typeランキング (`/lovetype-ranking`)
+   - 組み合わせランキング (`/combination-ranking`)
+
+2. **診断完了イベント** (`diagnosis_completed`):
+   - ユーザーがMBTIとLove Typeを両方選択したとき
+   - 選択された組み合わせ（例: `INTJ × LCRO`）
+   - データの有無（値: 1 = データあり, 0 = データなし）
+
+3. **ナビゲーションイベント** (`button_click`):
+   - 「診断画面へ」ボタンのクリック
+
+4. **外部リンククリック** (`external_link_click`):
+   - MBTI診断リンク
+   - Love Type診断リンク
+
+### 実装詳細
+
+- **設定ファイル**: `index.html` にGoogleタグ（G-SQK5VBB492）を設置
+- **ヘルパー関数**: `src/utils/analytics.ts`
+  - `pageview(url)`: ページビューを送信
+  - `event(action, category, label?, value?)`: カスタムイベントを送信
+- **自動追跡**: `src/App.tsx` の `RouteChangeTracker` コンポーネントでルート変更を監視
+
+### データの確認
+
+[Google Analytics Dashboard](https://analytics.google.com/) でリアルタイムデータや詳細なレポートを確認できます。
 
 ## デプロイ
 

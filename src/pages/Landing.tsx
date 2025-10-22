@@ -14,9 +14,23 @@ import FavoriteIcon from '@mui/icons-material/Favorite'
 import PsychologyIcon from '@mui/icons-material/Psychology'
 import WorkIcon from '@mui/icons-material/Work'
 import TrendingUpIcon from '@mui/icons-material/TrendingUp'
+import { event } from '../utils/analytics'
 
 function Landing() {
   const navigate = useNavigate()
+
+  const handleDiagnosisClick = () => {
+    event('button_click', 'Navigation', '診断画面へ')
+    navigate('/diagnosis')
+  }
+
+  const handleMBTITestClick = () => {
+    event('external_link_click', 'External', 'MBTI診断')
+  }
+
+  const handleLoveTypeTestClick = () => {
+    event('external_link_click', 'External', 'Love Type診断')
+  }
 
   return (
     <Container maxWidth="sm" sx={{ py: 3, px: 2 }}>
@@ -49,7 +63,7 @@ function Landing() {
           variant="contained"
           size="large"
           fullWidth
-          onClick={() => navigate('/diagnosis')}
+          onClick={handleDiagnosisClick}
           sx={{
             py: 1.5,
             fontSize: '1.1rem',
@@ -173,6 +187,7 @@ function Landing() {
               href="https://www.16personalities.com/ja/%E6%80%A7%E6%A0%BC%E8%A8%BA%E6%96%AD%E3%83%86%E3%82%B9%E3%83%88"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={handleMBTITestClick}
               sx={{
                 py: 1.2,
                 borderColor: '#667eea',
@@ -193,6 +208,7 @@ function Landing() {
               href="https://lovetype.org/test"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={handleLoveTypeTestClick}
               sx={{
                 py: 1.2,
                 borderColor: '#667eea',
