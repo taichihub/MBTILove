@@ -1,0 +1,18 @@
+[
+  { "code": "INTJ", "name": "建築家", "category": "分析家" },
+  { "code": "INTP", "name": "論理学者", "category": "分析家" },
+  { "code": "ENTJ", "name": "指揮官", "category": "分析家" },
+  { "code": "ENTP", "name": "討論者", "category": "分析家" },
+  { "code": "INFJ", "name": "提唱者", "category": "外交官" },
+  { "code": "INFP", "name": "仲介者", "category": "外交官" },
+  { "code": "ENFJ", "name": "主人公", "category": "外交官" },
+  { "code": "ENFP", "name": "広報運動家", "category": "外交官" },
+  { "code": "ISTJ", "name": "管理者", "category": "番人" },
+  { "code": "ISFJ", "name": "擁護者", "category": "番人" },
+  { "code": "ESTJ", "name": "幹部", "category": "番人" },
+  { "code": "ESFJ", "name": "領事官", "category": "番人" },
+  { "code": "ISTP", "name": "巨匠", "category": "探検家" },
+  { "code": "ISFP", "name": "冒険家", "category": "探検家" },
+  { "code": "ESTP", "name": "起業家", "category": "探検家" },
+  { "code": "ESFP", "name": "エンターテイナー", "category": "探検家" }
+]
